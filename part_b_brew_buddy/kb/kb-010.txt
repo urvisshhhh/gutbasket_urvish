@@ -1,0 +1,3 @@
+- id: kb-010
+  topic: caffeine
+  text: Our Hazelnut Cold Brew (200 ml) also contains about 150 mg caffeine, and a 250 ml cup brewed from Daily Brew Arabica beans contains around 95–120 mg caffeine. We do not currently sell decaf products.

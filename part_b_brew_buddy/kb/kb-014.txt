@@ -1,0 +1,3 @@
+- id: kb-014
+  topic: offers
+  text: Use promo code BREW15 at checkout for a flat 15% discount on orders of ₹499 or more. Only one promo code can be applied per order, and BREW15 cannot be combined with subscription discounts.

@@ -1,0 +1,3 @@
+- id: kb-008
+  topic: brewing
+  text: For pour-over or French press using Daily Brew Arabica beans, use 15 g medium-coarse ground coffee per 250 ml hot water (92–96°C) and steep for 4 minutes.

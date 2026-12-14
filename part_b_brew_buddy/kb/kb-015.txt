@@ -1,0 +1,3 @@
+- id: kb-015
+  topic: offers
+  text: Orders above ₹799 qualify for free standard shipping across India. For orders below ₹799, a flat ₹49 shipping fee applies. First-time subscribers get 10% off monthly cold brew packs.

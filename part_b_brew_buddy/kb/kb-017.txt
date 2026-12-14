@@ -1,0 +1,3 @@
+- id: kb-017
+  topic: orders
+  text: Orders can be cancelled or modified only before they are shipped (usually within 12 hours of placing the order). Once shipped, cancellations are not possible, but unopened beans or instant coffee can be returned within 7 days. Cold brew bottles are perishable and non-returnable unless damaged on arrival.

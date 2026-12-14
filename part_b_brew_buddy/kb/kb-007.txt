@@ -1,0 +1,3 @@
+- id: kb-007
+  topic: brewing
+  text: Daily Brew cold brew bottles are ready-to-drink. Serve chilled straight from the fridge over ice, or dilute 1:1 with milk, oat milk, or water if you prefer a milder cup.

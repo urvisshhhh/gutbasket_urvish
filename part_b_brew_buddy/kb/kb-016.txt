@@ -1,0 +1,3 @@
+- id: kb-016
+  topic: orders
+  text: If a bottle arrives damaged or leaking, please take a photo within 48 hours of delivery and share your order number with our support team for a free replacement or full refund.

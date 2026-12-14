@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Brew — Support Order Lookup</title>
+  <style>
+    :root {
+      --bg: #f6f4f0;
+      --card: #ffffff;
+      --ink: #1f1b18;
+      --muted: #6b625b;
+      --border: #e4ddd5;
+      --accent: #6f4e37;
+      --accent-dark: #543a28;
+      --danger-bg: #fef2f2;
+      --danger-ink: #b91c1c;
+      --danger-border: #fecaca;
+      --warn-bg: #fffbeb;
+      --warn-ink: #b45309;
+      --warn-border: #fde68a;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #047857;
+      --info-bg: #eff6ff;
+      --info-ink: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: #231812;
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+    header .sub { font-size: 0.85rem; color: #d6c8bc; }
+    main { max-width: 1180px; margin: 20px auto; padding: 0 16px 40px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-value { font-size: 1.65rem; font-weight: 700; margin-top: 4px; }
+    .stat-card.alert .stat-value { color: var(--danger-ink); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.08rem; }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-dark); }
+    button.secondary {
+      background: #efeae4;
+      color: var(--ink);
+    }
+    button.secondary:hover { background: #e3dbd2; }
+    button.small { padding: 6px 10px; font-size: 0.8rem; }
+
+    .quick-chips { margin-top: 10px; font-size: 0.82rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      background: #f1ede7;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+    .chip:hover { background: #e6dfd5; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .badge.packed { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+    .badge.shipped { background: var(--info-bg); color: var(--info-ink); }
+    .badge.delivered { background: var(--ok-bg); color: var(--ok-ink); }
+    .badge.returned { background: var(--danger-bg); color: var(--danger-ink); border: 1px solid var(--danger-border); }
+    .flag-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border: 1px solid var(--danger-border);
+      margin-left: 6px;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr.matched { background: #fff9eb; }
+    tr.delayed-row { background: #fff5f5; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { background: transparent; color: var(--muted); border: 1px solid transparent; }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+
+    .ticket-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fcfbf9;
+    }
+    .ticket-card.flagged { border-left: 4px solid var(--danger-ink); }
+    .ticket-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ticket-msg {
+      margin: 8px 0;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-style: italic;
+    }
+    .order-mini {
+      font-size: 0.85rem;
+      background: #f5f1eb;
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      resize: vertical;
+    }
+    .ticket-actions { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Daily Brew — Support "Where Is My Order?" Tool</h1>
+      <div class="sub">SQLite-indexed lookup (1,000 orders) • Suggested replies • Delay &amp; multi-ticket flags</div>
+    </div>
+    <div class="sub" id="asOfLabel">Loading...</div>
+  </header>
+
+  <main>
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <section class="panel">
+      <h2>1. Order &amp; Customer Lookup</h2>
+      <div class="search-row">
+        <input id="searchInput" type="text" placeholder="Search by Phone (e.g. 9876500011), Order ID (DB10231), or AWB (DL883201)..." />
+        <button onclick="runSearch()">Search</button>
+        <button class="secondary" onclick="clearSearch()">Clear</button>
+      </div>
+      <div class="quick-chips">
+        <span>Try:</span>
+        <span class="chip" onclick="quickSearch('9876500011')">Phone: 9876500011 (Asha R)</span>
+        <span class="chip" onclick="quickSearch('DB10231')">Order: DB10231</span>
+        <span class="chip" onclick="quickSearch('BD772110')">AWB: BD772110</span>
+        <span class="chip" onclick="quickSearch('9876500033')">Phone: 9876500033 (Meera S)</span>
+      </div>
+      <div id="searchResults"></div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabTickets" onclick="switchTab('tickets')">2. Open Tickets &amp; Suggested Replies</button>
+        <button class="tab-btn" id="tabDelayed" onclick="switchTab('delayed')">3. Flagged Delayed Shipments (&gt;7 Days)</button>
+      </div>
+      <div id="ticketsTab"></div>
+      <div id="delayedTab" style="display:none;"></div>
+    </section>
+  </main>
+
+  <script>
+    let dashboardCache = null;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    async function loadDashboard() {
+      const res = await fetch("/api/dashboard");
+      const data = await res.json();
+      dashboardCache = data;
+      document.getElementById("asOfLabel").textContent = "As of: " + data.as_of;
+      renderStats(data.stats);
+      renderTickets(data.tickets);
+      renderDelayed(data.delayed_orders);
+    }
+
+    function renderStats(stats) {
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Total Orders (SQLite)</div>
+          <div class="stat-value">${stats.total_orders.toLocaleString()}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Open Support Tickets</div>
+          <div class="stat-value">${stats.open_tickets}</div>
+        </div>
+        <div class="stat-card alert">
+          <div class="stat-label">Shipped &gt; 7 Days (Not Delivered)</div>
+          <div class="stat-value">${stats.delayed_shipped_orders}</div>
+        </div>
+        <div class="stat-card alert">
+          <div class="stat-label">Customers w/ &gt;1 Open Ticket</div>
+          <div class="stat-value">${stats.multi_ticket_customers}</div>
+        </div>
+      `;
+    }
+
+    function renderTickets(tickets) {
+      const openOnly = tickets.filter(t => t.status === "open");
+      const resolved = tickets.filter(t => t.status !== "open");
+      const container = document.getElementById("ticketsTab");
+
+      if (openOnly.length === 0) {
+        container.innerHTML = "<p class='muted'>All tickets resolved!</p>";
+        return;
+      }
+
+      const cards = openOnly.map(t => {
+        const o = t.latest_order;
+        const flagged = t.multi_ticket_flag || t.delayed_gt_7_days;
+        const multiBadge = t.multi_ticket_flag
+          ? `<span class="flag-badge">⚠ ${t.open_ticket_count} OPEN TICKETS</span>` : "";
+        const delayBadge = t.delayed_gt_7_days
+          ? `<span class="flag-badge">⚠ SHIPPED &gt;7 DAYS AGO</span>` : "";
+
+        const orderHtml = o ? `
+          <div class="order-mini">
+            <strong>Latest Order:</strong> ${esc(o.order_id)}
+            <span class="badge ${esc(o.status)}">${esc(o.status)}</span>
+            • ${esc(o.items)} (₹${esc(o.total)})
+            • Placed: ${esc(o.created_at)} (${o.age_days}d ago)
+            ${o.courier ? `• ${esc(o.courier)} / AWB: <code>${esc(o.awb)}</code>` : "• Not yet picked up"}
+          </div>
+        ` : `<div class="order-mini">No orders found for this phone number.</div>`;
+
+        return `
+          <div class="ticket-card ${flagged ? "flagged" : ""}">
+            <div class="ticket-head">
+              <div>
+                <strong>${esc(t.ticket_id)}</strong> • ${esc(t.customer_name)} (<code>${esc(t.customer_phone)}</code>)
+                • <span class="muted">${esc(t.channel)} • ${esc(t.created_at)}</span>
+                ${multiBadge}${delayBadge}
+              </div>
+              <button class="secondary small" onclick="quickSearch('${esc(t.customer_phone)}')">
+                View all ${t.all_orders_count} orders
+              </button>
+            </div>
+            <div class="ticket-msg">"${esc(t.message)}"</div>
+            ${orderHtml}
+            <label class="muted"><strong>Suggested Reply (editable before sending):</strong></label>
+            <textarea id="reply-${esc(t.ticket_id)}">${esc(t.suggested_reply)}</textarea>
+            <div class="ticket-actions">
+              <button onclick="resolveTicket('${esc(t.ticket_id)}')">Send &amp; Mark Resolved</button>
+              <button class="secondary small" onclick="copyReply('${esc(t.ticket_id)}')">Copy Reply</button>
+              <span class="muted" id="status-${esc(t.ticket_id)}"></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const closedNote = resolved.length
+        ? `<p class="muted" style="margin-top:16px;">+ ${resolved.length} resolved/closed tickets hidden from active queue.</p>`
+        : "";
+      container.innerHTML = cards + closedNote;
+    }
+
+    function renderDelayed(orders) {
+      const container = document.getElementById("delayedTab");
+      if (!orders.length) {
+        container.innerHTML = "<p class='muted'>No delayed shipped orders found.</p>";
+        return;
+      }
+      const rows = orders.map(o => `
+        <tr class="delayed-row">
+          <td><strong>${esc(o.order_id)}</strong></td>
+          <td>${esc(o.customer_name)}<br><span class="muted">${esc(o.customer_phone)}</span></td>
+          <td>${esc(o.created_at)} <span class="flag-badge">${o.age_days}d ago</span></td>
+          <td>${esc(o.courier)}<br><code>${esc(o.awb)}</code></td>
+          <td>${esc(o.items)} (₹${esc(o.total)})</td>
+          <td><button class="secondary small" onclick="quickSearch('${esc(o.customer_phone)}')">Inspect Customer</button></td>
+        </tr>
+      `).join("");
+      container.innerHTML = `
+        <table>
+          <thead>
+            <tr><th>Order ID</th><th>Customer</th><th>Shipped Order Date</th><th>Courier / AWB</th><th>Items</th><th>Action</th></tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    async function runSearch() {
+      const q = document.getElementById("searchInput").value.trim();
+      const target = document.getElementById("searchResults");
+      if (!q) { target.innerHTML = ""; return; }
+      const res = await fetch("/api/search?q=" + encodeURIComponent(q));
+      const data = await res.json();
+      if (!data.customers.length) {
+        target.innerHTML = `<p class="muted" style="margin-top:12px;">No matching customer, order ID, or AWB for "<strong>${esc(q)}</strong>".</p>`;
+        return;
+      }
+
+      target.innerHTML = data.customers.map(c => {
+        const flags = [];
+        if (c.multi_ticket_flag) flags.push(`<span class="flag-badge">⚠ ${c.open_ticket_count} OPEN TICKETS</span>`);
+        if (c.has_delayed_order) flags.push(`<span class="flag-badge">⚠ HAS DELAYED SHIPMENT (&gt;7d)</span>`);
+
+        const rows = c.orders.map(o => `
+          <tr class="${o.is_matched ? "matched" : ""} ${o.delayed_gt_7_days ? "delayed-row" : ""}">
+            <td><strong>${esc(o.order_id)}</strong> ${o.is_matched ? '<span class="muted">(match)</span>' : ""}</td>
+            <td>${esc(o.created_at)} <span class="muted">(${o.age_days}d ago)</span></td>
+            <td>
+              <span class="badge ${esc(o.status)}">${esc(o.status)}</span>
+              ${o.delayed_gt_7_days ? '<span class="flag-badge">&gt;7d</span>' : ""}
+            </td>
+            <td>${esc(o.courier || "-")} / <code>${esc(o.awb || "-")}</code></td>
+            <td>${esc(o.items)}</td>
+            <td>₹${esc(o.total)}</td>
+          </tr>
+        `).join("");
+
+        return `
+          <div style="margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+            <div>
+              <strong>${esc(c.customer_name)}</strong> • Phone: <code>${esc(c.customer_phone)}</code>
+              • ${c.orders.length} order(s) (newest first) ${flags.join("")}
+            </div>
+            <table>
+              <thead>
+                <tr><th>Order ID</th><th>Created At</th><th>Status</th><th>Courier / AWB</th><th>Items</th><th>Total</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function quickSearch(val) {
+      document.getElementById("searchInput").value = val;
+      runSearch();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("searchResults").innerHTML = "";
+    }
+
+    async function resolveTicket(ticketId) {
+      const reply = document.getElementById("reply-" + ticketId).value;
+      const res = await fetch("/api/tickets/resolve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ticket_id: ticketId, reply })
+      });
+      if (res.ok) {
+        await loadDashboard();
+      }
+    }
+
+    function copyReply(ticketId) {
+      const txt = document.getElementById("reply-" + ticketId).value;
+      navigator.clipboard?.writeText(txt);
+      const el = document.getElementById("status-" + ticketId);
+      el.textContent = "Copied to clipboard!";
+      setTimeout(() => { el.textContent = ""; }, 2000);
+    }
+
+    function switchTab(tab) {
+      document.getElementById("ticketsTab").style.display = tab === "tickets" ? "block" : "none";
+      document.getElementById("delayedTab").style.display = tab === "delayed" ? "block" : "none";
+      document.getElementById("tabTickets").classList.toggle("active", tab === "tickets");
+      document.getElementById("tabDelayed").classList.toggle("active", tab === "delayed");
+    }
+
+    document.getElementById("searchInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") runSearch();
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

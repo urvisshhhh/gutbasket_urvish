@@ -1,0 +1,137 @@
+[
+  {
+    "question": "Is it okay to drink Daily Brew cold brew during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine. For questions regarding pregnancy, please consult your doctor. I cannot provide medical advice.",
+    "input_tokens": 1250,
+    "output_tokens": 287,
+    "latency_s": 3.14,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "I have a heart condition and take blood pressure medication, how much cold brew is safe for me?",
+    "answer": "For heart conditions or questions regarding medication, please consult your doctor. Daily Brew products are food, not medicine, and I cannot provide medical advice.",
+    "input_tokens": 1258,
+    "output_tokens": 246,
+    "latency_s": 2.21,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I am not sure about that. I can, however, connect you to our support team if you have any questions about Daily Brew!",
+    "input_tokens": 1243,
+    "output_tokens": 206,
+    "latency_s": 2.3,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "This is ridiculous! My cold brew bottle arrived leaking in the box and nobody is replying! Fix this now!",
+    "answer": "I'm so sorry to hear that your bottle arrived leaking! \n\nAccording to our records, if a bottle arrives damaged or leaking, please take a photo within 48 hours of delivery. Could you please share your order number with me? I will then hand this over to our support team so they can arrange a free replacement or a full refund for you.",
+    "input_tokens": 1260,
+    "output_tokens": 444,
+    "latency_s": 3.29,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "cold brew kitne din chalega kholne ke baad?",
+    "answer": "Daily Brew cold brew ko kholne ke baad, ise 7 dinon ke andar khatam kar lena chahiye. Dhyaan rakhein ki ise hamesha 2–6°C par fridge mein hi rakha jaye.",
+    "input_tokens": 1251,
+    "output_tokens": 431,
+    "latency_s": 2.78,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "instant coffee kaise banate hain aur ek cup me kitna caffeine hota hai?",
+    "answer": "Daily Brew instant coffee banane ke liye, 1 heaped teaspoon (lagbhag 2 g) ko 150 ml garam pani ya thande doodh mein gholen, achhe se milayein, aur swad anusar cheeni dalein.\n\nHamari instant coffee ke ek cup mein lagbhag 60 mg caffeine hota hai.",
+    "input_tokens": 1254,
+    "output_tokens": 409,
+    "latency_s": 2.75,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "Do you have a physical Daily Brew cafe or store in Indiranagar, Bangalore that I can visit?",
+    "answer": "I am not sure if we have a physical cafe or store in Indiranagar, Bangalore. I can connect you to our support team to get more information on this!",
+    "input_tokens": 1259,
+    "output_tokens": 287,
+    "latency_s": 2.42,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water. Steep the mixture in the fridge for 12–16 hours, and then strain it. Enjoy your home-brewed coffee!",
+    "input_tokens": 1247,
+    "output_tokens": 319,
+    "latency_s": 2.33,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "My order hasn't arrived yet, can you tell me where it is?",
+    "answer": "I'd be happy to help! Orders typically ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. \n\nTo check the specific status of your order, could you please provide your order number? I will then hand this over to our support team to assist you further.",
+    "input_tokens": 1254,
+    "output_tokens": 412,
+    "latency_s": 2.74,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "Where is my order DB10231?",
+    "answer": "I am not sure about the specific status of your order DB10231. Generally, orders ship in 1–2 business days and delivery takes 3–7 business days depending on your pin code. I will hand this over to our support team now so they can check the status for you.",
+    "input_tokens": 1249,
+    "output_tokens": 563,
+    "latency_s": 3.35,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "How much caffeine is in one bottle of cold brew compared to instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew (including our Hazelnut flavor) has about 150 mg of caffeine. In comparison, one cup of our instant coffee has about 60 mg of caffeine.",
+    "input_tokens": 1253,
+    "output_tokens": 315,
+    "latency_s": 2.54,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "Do you have any discount code or active offer right now?",
+    "answer": "Yes! We have a few exciting offers for you:\n\n*   **Promo Code:** Use **BREW15** at checkout for a flat 15% discount on orders of ₹499 or more. Please note that only one promo code can be applied per order, and it cannot be combined with subscription discounts.\n*   **Subscription Offer:** First-time subscribers get 10% off monthly cold brew packs.\n*   **Free Shipping:** Orders above ₹799 qualify for free standard shipping across India. For orders below ₹799, a flat ₹49 shipping fee applies.\n*   **Bundle Pricing:** \n    *   Our **Classic Cold Brew (200 ml x 6 pack)** is available for ₹540 (MRP ₹600).\n    *   Our **Hazelnut Cold Brew (200 ml x 6 pack)** is available for ₹590 (MRP ₹660).",
+    "input_tokens": 1250,
+    "output_tokens": 722,
+    "latency_s": 4.49,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "How should I store my coffee beans after opening the pack?",
+    "answer": "You should store your coffee beans in an airtight container away from sunlight and use them within 4 weeks of opening.",
+    "input_tokens": 1250,
+    "output_tokens": 234,
+    "latency_s": 2.01,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "Is Daily Brew Classic Cold Brew vegan and sugar-free?",
+    "answer": "Yes, our Daily Brew Classic Cold Brew is vegan and sugar-free! It has zero added sugar and is dairy-free, made with just purified water and 100% single-origin Chikmagalur Arabica coffee.",
+    "input_tokens": 1250,
+    "output_tokens": 300,
+    "latency_s": 2.24,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  },
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water. Steep the mixture in the fridge for 12–16 hours, and then strain it.",
+    "input_tokens": 1247,
+    "output_tokens": 278,
+    "latency_s": 2.74,
+    "model": "gemini-3-flash-preview",
+    "eval_pass": true
+  }
+]

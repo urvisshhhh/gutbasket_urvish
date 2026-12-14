@@ -1,0 +1,21 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,9876500011,2026-12-13T16:20:00,email,Still waiting on tracking for DB10231!,open
+T504,9891390501,2026-11-22T13:56:00,chat,App shows delivered but I didn't receive it at my gate.,open
+T505,9819339597,2026-11-14T22:34:00,chat,App shows delivered but I didn't receive it at my gate.,open
+T506,9823419256,2026-11-13T14:50:00,email,App shows delivered but I didn't receive it at my gate.,open
+T507,9891480362,2026-11-25T20:56:00,whatsapp,"Received my order, checking if invoice is available.",open
+T508,9891480362,2026-11-26T01:56:00,email,App shows delivered but I didn't receive it at my gate.,open
+T509,9842138745,2026-12-12T06:29:00,email,"Order is delayed, please check with courier.",open
+T510,9868450095,2026-11-10T21:35:00,email,"Received my order, checking if invoice is available.",open
+T511,9883300637,2026-11-13T16:14:00,email,App shows delivered but I didn't receive it at my gate.,open
+T512,9823676961,2026-12-03T03:25:00,whatsapp,App shows delivered but I didn't receive it at my gate.,open
+T513,9848658617,2026-11-13T18:43:00,chat,"Received my order, checking if invoice is available.",open
+T514,9848658617,2026-11-09T16:43:00,whatsapp,App shows delivered but I didn't receive it at my gate.,open
+T515,9861167978,2026-12-14T10:00:00,whatsapp,Can you share an update on my shipment?,open
+T516,9869549527,2026-11-08T14:24:00,chat,App shows delivered but I didn't receive it at my gate.,open
+T517,9876354180,2026-12-06T05:06:00,whatsapp,"Received my order, checking if invoice is available.",open
+T518,9819010480,2026-11-19T02:36:00,chat,"Received my order, checking if invoice is available.",closed
+T519,9883212334,2026-12-03T21:41:00,whatsapp,"Received my order, checking if invoice is available.",closed
+T520,9847962005,2026-11-21T21:26:00,chat,App shows delivered but I didn't receive it at my gate.,closed
